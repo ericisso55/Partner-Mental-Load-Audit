@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dual-Partner Mental Load Audit — 18-Question Invisible Labor Audit</title>
+<style>
+  :root {
+    --bg-cream: #FFFDF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #FFF6D6;
+    --ink: #1A1817;
+    --ink-muted: #4A4540;
+    --coral: #FF6B57;
+    --yellow: #FFD447;
+    --mint: #169C7E;
+    --mint-soft: #E4F7F0;
+    --blue: #2B6CB0;
+    --blue-soft: #EBF4FF;
+    --red: #C93B4B;
+    --border: 2.5px solid #1A1817;
+    --shadow: 4px 4px 0 #1A1817;
+    --shadow-lg: 6px 6px 0 #1A1817;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-cream);
+    background-image: radial-gradient(rgba(26, 24, 23, 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--coral);
+    color: #FFFDF7;
+    border: var(--border);
+    box-shadow: 3px 3px 0 #1A1817;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .status-pill {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid #1A1817;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-pill.unlocked {
+    background: var(--mint-soft);
+    color: #0E6B56;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: 22px 18px;
+    }
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid #1A1817;
+    border-radius: 999px;
+    padding: 4px 13px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .hero-center {
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 4.6vw, 40px);
+    margin-bottom: 12px;
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    max-width: 620px;
+    margin: 0 auto 20px;
+  }
+
+  /* Partner Switcher */
+  .partner-bar {
+    display: inline-flex;
+    background: var(--bg-soft);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 22px;
+  }
+
+  .partner-btn {
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .partner-btn.active {
+    background: var(--ink);
+    color: #FFFDF7;
+    border-color: var(--ink);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+    text-align: left;
+  }
+
+  @media (max-width: 640px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pillar {
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    box-shadow: 3px 3px 0 #1A1817;
+    border-radius: 12px;
+    padding: 15px;
+  }
+
+  .pillar-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1.5px solid #1A1817;
+    margin-bottom: 6px;
+  }
+
+  .pillar-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .pillar-desc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--coral);
+    color: #FFFDF7;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 11px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #1A1817;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 2px solid #1A1817;
+    box-shadow: 2.5px 2.5px 0 #1A1817;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-soft);
+  }
+
+  .btn-mint {
+    background: var(--mint);
+    color: #FFFFFF;
+    border: 2px solid #1A1817;
+    box-shadow: 2.5px 2.5px 0 #1A1817;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .meta-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .credibility-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* Quiz */
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--mint);
+    transition: width 0.2s ease;
+  }
+
+  .q-dim {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1.5px solid #1A1817;
+    border-radius: 7px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: clamp(19px, 3vw, 24px);
+    margin-bottom: 20px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    box-shadow: 3px 3px 0 #1A1817;
+    border-radius: 11px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover {
+    background: var(--bg-soft);
+  }
+
+  .option-btn.selected {
+    background: var(--mint-soft);
+  }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--yellow);
+    border: 1.5px solid #1A1817;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(26, 24, 23, 0.25);
+  }
+
+  /* Results */
+  .dual-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .dual-summary {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .partner-score-card {
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    box-shadow: 3px 3px 0 #1A1817;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .score-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .gap-banner {
+    background: var(--bg-soft);
+    border: 2px solid #1A1817;
+    border-left: 6px solid var(--coral);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 580px) {
+    .dim-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dim-card {
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    border-radius: 11px;
+    padding: 14px;
+  }
+
+  .dim-bar {
+    height: 9px;
+    background: #FFFFFF;
+    border: 1.5px solid #1A1817;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 7px;
+  }
+
+  .dim-bar-fill {
+    height: 100%;
+    background: var(--coral);
+  }
+
+  /* Paywall */
+  .paywall-card {
+    background: var(--bg-soft);
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
+    border-radius: 16px;
+    padding: 26px 24px;
+  }
+
+  .unlock-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .code-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 2px solid #1A1817;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #FFFFFF;
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* Unlocked Playbook */
+  .playbook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .module-card {
+    background: #FFFFFF;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: var(--mint-soft);
+    color: #0E6B56;
+    border: 1.5px solid #1A1817;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .script-box {
+    background: var(--bg-cream);
+    border: 2px solid #1A1817;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 14.5px;
+    white-space: pre-line;
+  }
+
+  .script-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .copy-mini {
+    background: var(--yellow);
+    border: 1.5px solid #1A1817;
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tip-box {
+    background: var(--mint-soft);
+    border: 1.5px solid #1A1817;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .bullet-list {
+    padding-left: 20px;
+    margin-top: 8px;
+    font-size: 14.5px;
+  }
+
+  .bullet-list li {
+    margin-bottom: 7px;
+  }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 24px;
+    padding: 0 12px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ML</div>
+      <div>
+        <div class="brand-title">Partner Mental Load Audit</div>
+        <div class="brand-sub">Dual-Partner Invisible Labor &amp; Fair-Play Kit</div>
+      </div>
+    </div>
+    <div id="topStatusPill" class="status-pill">Dual-Partner · 18 Qs</div>
+  </header>
+
+  <!-- SCREEN 1: INTRO -->
+  <section id="screen-intro" class="card hero-center">
+    <div class="pill">Dual-Partner Parenting Audit</div>
+    <h1 class="hero-title">Who Carries the Mental Load?</h1>
+    <p class="hero-sub">
+      Measure the invisible gap between anticipating parenting tasks and executing them—so both partners can reset without score-keeping fights.
+    </p>
+
+    <div class="partner-bar" role="group" aria-label="Select partner">
+      <button id="btnRoleA" type="button" class="partner-btn active">Partner A</button>
+      <button id="btnRoleB" type="button" class="partner-btn">Partner B</button>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-tag" style="background:var(--yellow);">01. Gap Score</div>
+        <div class="pillar-title">Mental Load Contrast</div>
+        <div class="pillar-desc">Compare Partner A vs. Partner B across 4 weighted parenting dimensions.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-tag" style="background:var(--mint-soft);">02. Scripts</div>
+        <div class="pillar-title">Zero-Blame Openers</div>
+        <div class="pillar-desc">Calm word-for-word scripts for former-routine talks &amp; bedtime clashes.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-tag" style="background:var(--blue-soft);color:var(--blue);">03. Reset</div>
+        <div class="pillar-title">Owner vs. Backup</div>
+        <div class="pillar-desc">14-day fair-play experiment and a 15-minute weekly check-in cadence.</div>
+      </div>
+    </div>
+
+    <button id="btnStart" type="button" class="btn-primary">Start 18-Question Audit &rarr;</button>
+    <div class="meta-note">Auto-advances on click · Save Partner A &amp; Partner B separately on this device</div>
+    <div class="credibility-note">Grounded in cognitive household-labor and structured couple-communication principles.</div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="progress-top">
+      <span id="qRoleLabel">Partner A</span>
+      <span id="qCounter">Question 1 of 18</span>
+      <span id="qPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width:0%;"></div>
+    </div>
+    <div id="qDimension" class="q-dim">Anticipation &amp; Planning</div>
+    <h2 id="qText" class="q-text"></h2>
+    <div id="optionsList" class="options-list"></div>
+    <div class="quiz-nav">
+      <button id="btnPrev" type="button" class="btn-secondary">&larr; Previous</button>
+      <span style="font-size:12px;color:var(--ink-muted);">Select an option to advance automatically</span>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screen-results" class="hidden">
+    <div class="card">
+      <div class="pill">Dual-Partner Audit Results</div>
+      <h2 style="font-size:26px;margin-bottom:14px;">Mental Load Snapshot</h2>
+
+      <div class="dual-summary">
+        <div class="partner-score-card">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--coral);">Partner A Load</div>
+          <div class="score-num"><span id="scoreA">0</span><span style="font-size:18px;color:var(--ink-muted);">/100</span></div>
+          <div id="labelA" style="font-size:13px;color:var(--ink-muted);margin-top:4px;"></div>
+        </div>
+        <div class="partner-score-card">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue);">Partner B Load</div>
+          <div class="score-num"><span id="scoreB">0</span><span style="font-size:18px;color:var(--ink-muted);">/100</span></div>
+          <div id="labelB" style="font-size:13px;color:var(--ink-muted);margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <div class="gap-banner">
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--coral);margin-bottom:4px;">Free Gap Preview</div>
+        <div id="gapPreviewText" style="font-size:14.5px;"></div>
+      </div>
+
+      <div id="dimGrid" class="dim-grid"></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btnTakeOther" type="button" class="btn-secondary">Switch to Other Partner</button>
+        <button id="btnRetake" type="button" class="btn-secondary">Reset Current Partner</button>
+      </div>
+    </div>
+
+    <!-- PAYWALL -->
+    <div id="paywallCard" class="paywall-card">
+      <h2 style="font-size:22px;margin-bottom:8px;">Unlock Your Dual-Partner Fair-Play Kit</h2>
+      <p style="font-size:14.5px;color:var(--ink-muted);margin-bottom:16px;">
+        Includes your cross-partner mental load diagnosis, 3 zero-blame openers, Owner vs. Backup parenting matrix, 3 heated argument rewrites, and a 14-day experiment plan.
+      </p>
+      <a href="https://payhip.com/b/AkvlX" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Unlock Full Kit on Payhip ($12.99) &rarr;
+      </a>
+      <div class="unlock-row">
+        <input id="codeInput" type="text" class="code-input" placeholder="Already purchased? Enter the access code from your Payhip receipt" autocomplete="off" />
+        <button id="btnUnlock" type="button" class="btn-secondary">Unlock</button>
+      </div>
+      <div id="codeError" class="error-msg">Invalid access code. Please check your Payhip Access Guide PDF and try again.</div>
+    </div>
+
+    <!-- UNLOCKED PLAYBOOK (Empty until unlocked) -->
+    <div id="unlockedRoot"></div>
+  </section>
+
+  <p class="disclaimer">
+    Disclaimer: Educational relationship-communication tool grounded in cognitive household-labor principles. It does not constitute licensed couples therapy, mental-health treatment, or legal advice.
+  </p>
+</div>
+
+<script>
+(function() {
+  const ACCESS_CODE = "PAIR2026";
+  const STORAGE_ANS = "partner_load_answers_v1";
+  const STORAGE_UNLOCKED = "partner_load_unlocked_v1";
+
+  const QUESTIONS = [
+    // 0: Anticipation & Planning (5)
+    { dim: 0, dimName: "Anticipation & Planning", text: "Who notices first when diapers, wipes, formula, or kids’ shoes are running low?" },
+    { dim: 0, dimName: "Anticipation & Planning", text: "Who tracks pediatric checkups, vaccines, dental visits, and sick-day backups?" },
+    { dim: 0, dimName: "Anticipation & Planning", text: "Who remembers school forms, permission slips, dress-up days, and holiday closures?" },
+    { dim: 0, dimName: "Anticipation & Planning", text: "Who plans meals, snacks, allergies, and grocery lists ahead of time?" },
+    { dim: 0, dimName: "Anticipation & Planning", text: "Who mentally maps out childcare coverage when work runs late or travel comes up?" },
+
+    // 1: Execution & Daily Ops (5)
+    { dim: 1, dimName: "Execution & Daily Ops", text: "On weekday mornings, who handles the majority of wake-up, dressing, and drop-off execution?" },
+    { dim: 1, dimName: "Execution & Daily Ops", text: "Who leads the evening wind-down, bath, teeth, and bedtime routine?" },
+    { dim: 1, dimName: "Execution & Daily Ops", text: "Who handles post-meal cleanup, laundry cycles, and toy/gear resets?" },
+    { dim: 1, dimName: "Execution & Daily Ops", text: "Who coordinates babysitters, handoffs, or grandparent visits when needed?" },
+    { dim: 1, dimName: "Execution & Daily Ops", text: "Who closes out unfinished tasks when the other partner is away?" },
+
+    // 2: Emotional & Crisis Buffer (4)
+    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "When a child has a meltdown or refuses to sleep, who usually absorbs the emotional regulation?" },
+    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "When a kid gets sick overnight, who stays up or rearranges their next day first?" },
+    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "Who manages family/in-law expectations around parenting choices?" },
+    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "Who notices when the other partner is quietly hitting a breaking point?" },
+
+    // 3: Recovery & Fairness Equity (4)
+    { dim: 3, dimName: "Recovery & Fairness Equity", text: "How often do you get uninterrupted personal rest without mental check-ins?" },
+    { dim: 3, dimName: "Recovery & Fairness Equity", text: "Can you step away for a workout, errand, or friend meetup without guilt?" },
+    { dim: 3, dimName: "Recovery & Fairness Equity", text: "How often do household tasks get assigned only after someone asks 'What can I do?'" },
+    { dim: 3, dimName: "Recovery & Fairness Equity", text: "Overall, how fair does your current parenting load feel this month?" }
+  ];
+
+  const SCALE = [
+    { label: "Almost always me (heavy burden)", score: 95 },
+    { label: "More me than my partner", score: 72 },
+    { label: "Roughly split / shared", score: 50 },
+    { label: "Mostly my partner / less on me", score: 25 }
+  ];
+
+  let state = loadState();
+  let activeRole = "A";
+  let currentQ = 0;
+  let isUnlocked = localStorage.getItem(STORAGE_UNLOCKED) === "true";
+
+  const screenIntro = document.getElementById("screen-intro");
+  const screenQuiz = document.getElementById("screen-quiz");
+  const screenResults = document.getElementById("screen-results");
+  const topStatusPill = document.getElementById("topStatusPill");
+
+  const btnRoleA = document.getElementById("btnRoleA");
+  const btnRoleB = document.getElementById("btnRoleB");
+  const btnStart = document.getElementById("btnStart");
+  const btnPrev = document.getElementById("btnPrev");
+  const btnTakeOther = document.getElementById("btnTakeOther");
+  const btnRetake = document.getElementById("btnRetake");
+
+  const qRoleLabel = document.getElementById("qRoleLabel");
+  const qCounter = document.getElementById("qCounter");
+  const qPercent = document.getElementById("qPercent");
+  const progressFill = document.getElementById("progressFill");
+  const qDimension = document.getElementById("qDimension");
+  const qText = document.getElementById("qText");
+  const optionsList = document.getElementById("optionsList");
+
+  const scoreAEl = document.getElementById("scoreA");
+  const scoreBEl = document.getElementById("scoreB");
+  const labelAEl = document.getElementById("labelA");
+  const labelBEl = document.getElementById("labelB");
+  const gapPreviewText = document.getElementById("gapPreviewText");
+  const dimGrid = document.getElementById("dimGrid");
+
+  const paywallCard = document.getElementById("paywallCard");
+  const unlockedRoot = document.getElementById("unlockedRoot");
+  const codeInput = document.getElementById("codeInput");
+  const btnUnlock = document.getElementById("btnUnlock");
+  const codeError = document.getElementById("codeError");
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_ANS);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.A && parsed.B && parsed.A.length === QUESTIONS.length && parsed.B.length === QUESTIONS.length) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return {
+      A: Array(QUESTIONS.length).fill(null),
+      B: Array(QUESTIONS.length).fill(null)
+    };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_ANS, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function checkAutoUnlock() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("unlocked");
+    if (code && code.trim().toUpperCase() === ACCESS_CODE) {
+      isUnlocked = true;
+      localStorage.setItem(STORAGE_UNLOCKED, "true");
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+  }
+
+  function updatePill() {
+    if (isUnlocked) {
+      topStatusPill.textContent = "Dual Kit Unlocked";
+      topStatusPill.classList.add("unlocked");
+    } else {
+      topStatusPill.textContent = "Dual-Partner · 18 Qs";
+      topStatusPill.classList.remove("unlocked");
+    }
+  }
+
+  function setRole(role) {
+    activeRole = role;
+    btnRoleA.classList.toggle("active", role === "A");
+    btnRoleB.classList.toggle("active", role === "B");
+  }
+
+  function showScreen(name) {
+    screenIntro.classList.toggle("hidden", name !== "intro");
+    screenQuiz.classList.toggle("hidden", name !== "quiz");
+    screenResults.classList.toggle("hidden", name !== "results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentQ];
+    const roleAns = state[activeRole];
+    const pct = Math.round((currentQ / QUESTIONS.length) * 100);
+
+    qRoleLabel.textContent = activeRole === "A" ? "Partner A" : "Partner B";
+    qCounter.textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+    qPercent.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+    qDimension.textContent = q.dimName;
+    qText.textContent = q.text;
+    btnPrev.style.visibility = currentQ === 0 ? "hidden" : "visible";
+
+    optionsList.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    SCALE.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn" + (roleAns[currentQ] === idx ? " selected" : "");
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.label}</span>`;
+      btn.addEventListener("click", () => {
+        roleAns[currentQ] = idx;
+        saveState();
+        Array.from(optionsList.children).forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+        setTimeout(() => {
+          if (currentQ < QUESTIONS.length - 1) {
+            currentQ++;
+            renderQuestion();
+          } else {
+            renderResults();
+            showScreen("results");
+          }
+        }, 150);
+      });
+      optionsList.appendChild(btn);
+    });
+  }
+
+  function calcPartner(role) {
+    const arr = state[role];
+    const sums = [0, 0, 0, 0];
+    const counts = [0, 0, 0, 0];
+    QUESTIONS.forEach((q, i) => {
+      const idx = arr[i] !== null ? arr[i] : 2;
+      sums[q.dim] += SCALE[idx].score;
+      counts[q.dim] += 1;
+    });
+    const dims = sums.map((s, i) => Math.round(s / counts[i]));
+    const total = Math.round(dims[0] * 0.30 + dims[1] * 0.25 + dims[2] * 0.25 + dims[3] * 0.20);
+    return { total, dims };
+  }
+
+  function renderResults() {
+    const a = calcPartner("A");
+    const b = calcPartner("B");
+    const gap = Math.abs(a.total - b.total);
+    const heavier = a.total >= b.total ? "Partner A" : "Partner B";
+
+    scoreAEl.textContent = a.total;
+    scoreBEl.textContent = b.total;
+    labelAEl.textContent = a.total >= 70 ? "Heavy Cognitive Load" : (a.total >= 45 ? "Moderate Load" : "Lighter Load");
+    labelBEl.textContent = b.total >= 70 ? "Heavy Cognitive Load" : (b.total >= 45 ? "Moderate Load" : "Lighter Load");
+
+    gapPreviewText.textContent = gap >= 15
+      ? `${heavier} currently reports a ${gap}-point heavier load. Notice whether the gap comes from invisible planning or late-night execution.`
+      : `Your perceived load gap is ${gap} points—relatively close, though specific task slots can still feel uneven.`;
+
+    const dimNames = ["Anticipation & Planning", "Execution & Daily Ops", "Emotional & Crisis Buffer", "Recovery & Fairness Equity"];
+    dimGrid.innerHTML = "";
+    dimNames.forEach((name, i) => {
+      const card = document.createElement("div");
+      card.className = "dim-card";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+          <span>${name}</span>
+          <span>A ${a.dims[i]}% · B ${b.dims[i]}%</span>
+        </div>
+        <div class="dim-bar">
+          <div class="dim-bar-fill" style="width:${Math.min(100, Math.round((a.dims[i] + b.dims[i]) / 2))}%;"></div>
+        </div>
+      `;
+      dimGrid.appendChild(card);
+    });
+
+    updatePill();
+    if (isUnlocked) {
+      paywallCard.classList.add("hidden");
+      renderUnlocked(a, b, gap, heavier);
+    } else {
+      paywallCard.classList.remove("hidden");
+      unlockedRoot.innerHTML = "";
+    }
+  }
+
+  function renderUnlocked(a, b, gap, heavier) {
+    const scripts = [
+      {
+        id: "s1",
+        title: "01 · Stop 'How Can I Help?' Opener",
+        text: `"Instead of asking what to do next, owning pediatrician bookings and diaper stock end-to-end takes real weight off my plate. Let's pick two slots this week so neither of us has to track them."`,
+        tip: "Owning anticipation + execution beats doing one-off errands on request."
+      },
+      {
+        id: "s2",
+        title: "02 · Post-Bedtime De-Escalation",
+        text: `"I’m tapped out too right now. Let’s take 10 minutes of quiet before talking about chores—then we’ll pick just one change to test tomorrow."`,
+        tip: "Never negotiate division of labor while both parents are at 0% battery."
+      },
+      {
+        id: "s3",
+        title: "03 · Upward / In-Law Boundary Line",
+        text: `"We’re keeping evenings and mornings simple this month so the kids stay on routine. Thanks for understanding—we’ll share weekend plans as soon as they’re set."`,
+        tip: "Present a united front; avoid triangulating through your partner."
+      }
+    ];
+
+    unlockedRoot.innerHTML = `
+      <div class="playbook-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnCopyAll" type="button" class="btn-mint">Copy Full Kit</button>
+          <button id="btnDownloadMd" type="button" class="btn-secondary">Download .MD</button>
+        </div>
+        <button id="btnLockKit" type="button" class="btn-secondary">Lock Kit</button>
+      </div>
+
+      <div class="module-card">
+        <span class="module-badge">Module 01</span>
+        <h3>Dual-Partner Mental Load Gap Diagnosis</h3>
+        <p style="margin-top:8px;font-size:14.5px;">
+          Partner A: <strong>${a.total}/100</strong> · Partner B: <strong>${b.total}/100</strong> · Gap: <strong>${gap} pts</strong> (${heavier} higher).
+          Focus first on moving 1–2 recurring "remembering" tasks from solo tracking to shared ownership.
+        </p>
+      </div>
+
+      <div class="module-card">
+        <span class="module-badge">Module 02 &amp; 04</span>
+        <h3>Zero-Blame Openers &amp; Argument Rewrites</h3>
+        ${scripts.map(s => `
+          <div class="script-box">
+            <div class="script-head">
+              <span>${s.title}</span>
+              <button type="button" class="copy-mini" data-target="${s.id}">Copy</button>
+            </div>
+            <div id="${s.id}">${s.text}</div>
+            <div class="tip-box"><strong>Tip:</strong> ${s.tip}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="module-card">
+        <span class="module-badge">Module 03</span>
+        <h3>Invisible Labor Ownership Matrix (Owner vs. Backup)</h3>
+        <ul class="bullet-list">
+          <li><strong>Health &amp; Appointments:</strong> 1 Owner books &amp; tracks; 1 Backup handles transport if sick.</li>
+          <li><strong>Supplies &amp; Meals:</strong> 1 Owner maintains reorder trigger; 1 Backup executes pickup.</li>
+          <li><strong>Recovery Blocks:</strong> Protected solo window for each partner every week.</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <span class="module-badge">Module 05</span>
+        <h3>14-Day Fair-Play Experiment &amp; Weekly 15-Min Sync</h3>
+        <ul class="bullet-list">
+          <li><strong>Days 1–7:</strong> Run 2 reassigned slots with zero score-keeping comments.</li>
+          <li><strong>Day 7 Sync (15 min):</strong> What felt lighter? What needs a tweak?</li>
+          <li><strong>Days 8–14:</strong> Lock the winning split into your monthly routine.</li>
+        </ul>
+      </div>
+    `;
+
+    const md = `# Dual-Partner Mental Load Audit — Playbook\n\n- Partner A: ${a.total}/100\n- Partner B: ${b.total}/100\n- Gap: ${gap} pts (${heavier} higher)\n\n${scripts.map(s => `## ${s.title}\n${s.text}\nTip: ${s.tip}`).join("\n\n")}\n`;
+
+    unlockedRoot.querySelectorAll(".copy-mini").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.getAttribute("data-target"));
+        if (el) copyText(el.textContent.trim(), btn);
+      });
+    });
+    document.getElementById("btnCopyAll").addEventListener("click", function() {
+      copyText(md, this, "Copied!");
+    });
+    document.getElementById("btnDownloadMd").addEventListener("click", () => {
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Partner-Mental-Load-Playbook.md";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("btnLockKit").addEventListener("click", () => {
+      isUnlocked = false;
+      localStorage.removeItem(STORAGE_UNLOCKED);
+      renderResults();
+    });
+  }
+
+  function copyText(text, btn, done = "Copied!") {
+    const orig = btn.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = done;
+        setTimeout(() => (btn.textContent = orig), 1500);
+      });
+    }
+  }
+
+  btnRoleA.addEventListener("click", () => setRole("A"));
+  btnRoleB.addEventListener("click", () => setRole("B"));
+  btnStart.addEventListener("click", () => {
+    currentQ = 0;
+    renderQuestion();
+    showScreen("quiz");
+  });
+  btnPrev.addEventListener("click", () => {
+    if (currentQ > 0) {
+      currentQ--;
+      renderQuestion();
+    }
+  });
+  btnTakeOther.addEventListener("click", () => {
+    setRole(activeRole === "A" ? "B" : "A");
+    currentQ = 0;
+    renderQuestion();
+    showScreen("quiz");
+  });
+  btnRetake.addEventListener("click", () => {
+    state[activeRole] = Array(QUESTIONS.length).fill(null);
+    saveState();
+    currentQ = 0;
+    renderQuestion();
+    showScreen("quiz");
+  });
+
+  function tryUnlock() {
+    const val = (codeInput.value || "").trim().toUpperCase();
+    if (val === ACCESS_CODE) {
+      codeError.style.display = "none";
+      isUnlocked = true;
+      localStorage.setItem(STORAGE_UNLOCKED, "true");
+      codeInput.value = "";
+      renderResults();
+    } else {
+      codeError.style.display = "block";
+    }
+  }
+
+  btnUnlock.addEventListener("click", tryUnlock);
+  codeInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") tryUnlock();
+  });
+
+  checkAutoUnlock();
+  updatePill();
+
+  if (state.A.every(v => v !== null) || state.B.every(v => v !== null)) {
+    renderResults();
+    showScreen("results");
+  } else {
+    showScreen("intro");
+  }
+})();
+</script>
+</body>
+</html>
