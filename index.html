@@ -1,1122 +1,957 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dual-Partner Mental Load Audit — 18-Question Invisible Labor Audit</title>
-<style>
-  :root {
-    --bg-cream: #FFFDF7;
-    --bg-card: #FFFFFF;
-    --bg-soft: #FFF6D6;
-    --ink: #1A1817;
-    --ink-muted: #4A4540;
-    --coral: #FF6B57;
-    --yellow: #FFD447;
-    --mint: #169C7E;
-    --mint-soft: #E4F7F0;
-    --blue: #2B6CB0;
-    --blue-soft: #EBF4FF;
-    --red: #C93B4B;
-    --border: 2.5px solid #1A1817;
-    --shadow: 4px 4px 0 #1A1817;
-    --shadow-lg: 6px 6px 0 #1A1817;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Family Boundary Audit | MeetYourself To Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE8;
+      --primary: #583238;
+      --primary-hover: #422328;
+      --accent: #7D9AB0;
+      --sage: #6E8A6E;
+      --coral: #C26A6C;
+      --text: #3A2529;
+      --muted: #6E565A;
+      --border: #E6DDD3;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(88, 50, 56, 0.06);
+    }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+    * { box-sizing: border-box; }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-cream);
-    background-image: radial-gradient(rgba(26, 24, 23, 0.08) 1px, transparent 1px);
-    background-size: 18px 18px;
-    color: var(--ink);
-    line-height: 1.55;
-    min-height: 100vh;
-    padding: 24px 16px 64px;
-  }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
 
-  /* Topbar */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+    .brand-name {
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
 
-  .brand-badge {
-    background: var(--coral);
-    color: #FFFDF7;
-    border: var(--border);
-    box-shadow: 3px 3px 0 #1A1817;
-    border-radius: 10px;
-    padding: 6px 11px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 800;
-    font-size: 14px;
-  }
-
-  .brand-title {
-    font-weight: 800;
-    font-size: 14px;
-    line-height: 1.2;
-  }
-
-  .brand-sub {
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-
-  .status-pill {
-    background: var(--yellow);
-    color: var(--ink);
-    border: 2px solid #1A1817;
-    border-radius: 999px;
-    padding: 5px 13px;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .status-pill.unlocked {
-    background: var(--mint-soft);
-    color: #0E6B56;
-  }
-
-  /* Cards */
-  .card {
-    background: var(--bg-card);
-    border: var(--border);
-    box-shadow: var(--shadow-lg);
-    border-radius: 16px;
-    padding: 32px 28px;
-    margin-bottom: 22px;
-  }
-
-  @media (max-width: 600px) {
     .card {
-      padding: 22px 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
     }
-  }
 
-  .pill {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--ink);
-    border: 2px solid #1A1817;
-    border-radius: 999px;
-    padding: 4px 13px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 14px;
-  }
-
-  h1, h2, h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-
-  .hero-center {
-    text-align: center;
-  }
-
-  .hero-title {
-    font-size: clamp(28px, 4.6vw, 40px);
-    margin-bottom: 12px;
-  }
-
-  .hero-sub {
-    font-size: 15.5px;
-    color: var(--ink-muted);
-    max-width: 620px;
-    margin: 0 auto 20px;
-  }
-
-  /* Partner Switcher */
-  .partner-bar {
-    display: inline-flex;
-    background: var(--bg-soft);
-    border: var(--border);
-    border-radius: 12px;
-    padding: 4px;
-    gap: 4px;
-    margin-bottom: 22px;
-  }
-
-  .partner-btn {
-    border: 2px solid transparent;
-    background: transparent;
-    color: var(--ink);
-    font-weight: 800;
-    font-size: 13px;
-    padding: 8px 16px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-
-  .partner-btn.active {
-    background: var(--ink);
-    color: #FFFDF7;
-    border-color: var(--ink);
-  }
-
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 26px;
-    text-align: left;
-  }
-
-  @media (max-width: 640px) {
-    .pillars {
-      grid-template-columns: 1fr;
+    @media (max-width: 520px) {
+      .card { padding: 26px 20px; }
     }
-  }
 
-  .pillar {
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    box-shadow: 3px 3px 0 #1A1817;
-    border-radius: 12px;
-    padding: 15px;
-  }
-
-  .pillar-tag {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1.5px solid #1A1817;
-    margin-bottom: 6px;
-  }
-
-  .pillar-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-
-  .pillar-desc {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-  }
-
-  /* Buttons */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--coral);
-    color: #FFFDF7;
-    border: var(--border);
-    box-shadow: var(--shadow);
-    border-radius: 11px;
-    padding: 14px 28px;
-    font-size: 15px;
-    font-weight: 800;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.1s ease;
-  }
-
-  .btn-primary:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 #1A1817;
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: #FFFFFF;
-    color: var(--ink);
-    border: 2px solid #1A1817;
-    box-shadow: 2.5px 2.5px 0 #1A1817;
-    border-radius: 9px;
-    padding: 9px 15px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .btn-secondary:hover {
-    background: var(--bg-soft);
-  }
-
-  .btn-mint {
-    background: var(--mint);
-    color: #FFFFFF;
-    border: 2px solid #1A1817;
-    box-shadow: 2.5px 2.5px 0 #1A1817;
-    border-radius: 9px;
-    padding: 9px 16px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .meta-note {
-    margin-top: 14px;
-    font-size: 12.5px;
-    color: var(--ink-muted);
-  }
-
-  .credibility-note {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--blue);
-    font-weight: 600;
-  }
-
-  /* Quiz */
-  .progress-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12.5px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-
-  .progress-track {
-    width: 100%;
-    height: 12px;
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--mint);
-    transition: width 0.2s ease;
-  }
-
-  .q-dim {
-    display: inline-block;
-    background: var(--blue-soft);
-    color: var(--blue);
-    border: 1.5px solid #1A1817;
-    border-radius: 7px;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .q-text {
-    font-size: clamp(19px, 3vw, 24px);
-    margin-bottom: 20px;
-  }
-
-  .options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .option-btn {
-    width: 100%;
-    text-align: left;
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    box-shadow: 3px 3px 0 #1A1817;
-    border-radius: 11px;
-    padding: 14px 16px;
-    font-size: 14.5px;
-    color: var(--ink);
-    cursor: pointer;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .option-btn:hover {
-    background: var(--bg-soft);
-  }
-
-  .option-btn.selected {
-    background: var(--mint-soft);
-  }
-
-  .option-letter {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: var(--yellow);
-    border: 1.5px solid #1A1817;
-    font-size: 12px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .quiz-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 2px dashed rgba(26, 24, 23, 0.25);
-  }
-
-  /* Results */
-  .dual-summary {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  @media (max-width: 600px) {
-    .dual-summary {
-      grid-template-columns: 1fr;
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
-  }
 
-  .partner-score-card {
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    box-shadow: 3px 3px 0 #1A1817;
-    border-radius: 12px;
-    padding: 16px;
-  }
-
-  .score-num {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 38px;
-    font-weight: 800;
-    line-height: 1.05;
-  }
-
-  .gap-banner {
-    background: var(--bg-soft);
-    border: 2px solid #1A1817;
-    border-left: 6px solid var(--coral);
-    border-radius: 12px;
-    padding: 15px 18px;
-    margin-bottom: 18px;
-  }
-
-  .dim-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  @media (max-width: 580px) {
-    .dim-grid {
-      grid-template-columns: 1fr;
+    h1, h2, h3 {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--primary);
+      margin-top: 0;
+      line-height: 1.28;
     }
-  }
 
-  .dim-card {
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    border-radius: 11px;
-    padding: 14px;
-  }
+    h1 { font-size: 30px; margin-bottom: 14px; }
+    h2 { font-size: 23px; margin-bottom: 12px; }
+    h3 { font-size: 18px; margin-bottom: 8px; }
 
-  .dim-bar {
-    height: 9px;
-    background: #FFFFFF;
-    border: 1.5px solid #1A1817;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 7px;
-  }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
 
-  .dim-bar-fill {
-    height: 100%;
-    background: var(--coral);
-  }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
 
-  /* Paywall */
-  .paywall-card {
-    background: var(--bg-soft);
-    border: var(--border);
-    box-shadow: var(--shadow-lg);
-    border-radius: 16px;
-    padding: 26px 24px;
-  }
+    .meta-item {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
 
-  .unlock-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 16px;
-    flex-wrap: wrap;
-  }
+    .meta-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
 
-  .code-input {
-    flex: 1;
-    min-width: 220px;
-    padding: 11px 14px;
-    border: 2px solid #1A1817;
-    border-radius: 9px;
-    font-size: 14px;
-    background: #FFFFFF;
-  }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
 
-  .error-msg {
-    color: var(--red);
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 8px;
-    display: none;
-  }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
 
-  /* Unlocked Playbook */
-  .playbook-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
 
-  .module-card {
-    background: #FFFFFF;
-    border: var(--border);
-    box-shadow: var(--shadow);
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 16px;
-  }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
 
-  .module-badge {
-    display: inline-block;
-    background: var(--mint-soft);
-    color: #0E6B56;
-    border: 1.5px solid #1A1817;
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
 
-  .script-box {
-    background: var(--bg-cream);
-    border: 2px solid #1A1817;
-    border-left: 5px solid var(--blue);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin: 12px 0;
-    font-size: 14.5px;
-    white-space: pre-line;
-  }
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
 
-  .script-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
 
-  .copy-mini {
-    background: var(--yellow);
-    border: 1.5px solid #1A1817;
-    border-radius: 6px;
-    padding: 2px 9px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
 
-  .tip-box {
-    background: var(--mint-soft);
-    border: 1.5px solid #1A1817;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 13px;
-    margin-top: 8px;
-  }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
 
-  .bullet-list {
-    padding-left: 20px;
-    margin-top: 8px;
-    font-size: 14.5px;
-  }
+    .dim-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
 
-  .bullet-list li {
-    margin-bottom: 7px;
-  }
+    .question-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 21px;
+      color: var(--primary);
+      margin: 0 0 24px;
+      line-height: 1.4;
+    }
 
-  .disclaimer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 24px;
-    padding: 0 12px;
-  }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-  .hidden {
-    display: none !important;
-  }
-</style>
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #FCF9F5;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 6px 0;
+      text-decoration: underline;
+    }
+
+    .link-btn:hover { color: var(--primary); }
+
+    /* Results */
+    .risk-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .risk-low { background: #E9F2EA; color: #355E3B; }
+    .risk-mid { background: #FBF1E3; color: #8A5A19; }
+    .risk-high { background: #F9E8E8; color: #8C2D2F; }
+
+    .score-box {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 22px 0;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #E5DCD2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #FCF9F5;
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 18px 0;
+    }
+
+    .script-quote {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--primary);
+      margin: 6px 0 0;
+    }
+
+    /* Paywall */
+    .paywall-card {
+      margin-top: 28px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EE 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .checklist-preview {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 22px;
+    }
+
+    .checklist-preview li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .checklist-preview li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .unlock-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .unlock-input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .unlock-btn {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: var(--coral);
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Unlocked Kit */
+    .unlocked-section {
+      margin-top: 28px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .scenario-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #FCFBF9;
+    }
+
+    .scenario-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .tier-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tier-tab {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tier-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tier-content {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15.5px;
+      color: var(--text);
+      background: #fff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .step-item {
+      margin-bottom: 14px;
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14.5px;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .disclaimer {
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.55;
+      padding: 0 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-<div class="container">
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">ML</div>
-      <div>
-        <div class="brand-title">Partner Mental Load Audit</div>
-        <div class="brand-sub">Dual-Partner Invisible Labor &amp; Fair-Play Kit</div>
-      </div>
-    </div>
-    <div id="topStatusPill" class="status-pill">Dual-Partner · 18 Qs</div>
-  </header>
-
-  <!-- SCREEN 1: INTRO -->
-  <section id="screen-intro" class="card hero-center">
-    <div class="pill">Dual-Partner Parenting Audit</div>
-    <h1 class="hero-title">Who Carries the Mental Load?</h1>
-    <p class="hero-sub">
-      Measure the invisible gap between anticipating parenting tasks and executing them—so both partners can reset without score-keeping fights.
-    </p>
-
-    <div class="partner-bar" role="group" aria-label="Select partner">
-      <button id="btnRoleA" type="button" class="partner-btn active">Partner A</button>
-      <button id="btnRoleB" type="button" class="partner-btn">Partner B</button>
+  <div class="container">
+    <div class="brand-bar">
+      <span class="brand-name">MeetYourself To Go</span>
+      <span>5-Minute Guided Audit</span>
     </div>
 
-    <div class="pillars">
-      <div class="pillar">
-        <div class="pillar-tag" style="background:var(--yellow);">01. Gap Score</div>
-        <div class="pillar-title">Mental Load Contrast</div>
-        <div class="pillar-desc">Compare Partner A vs. Partner B across 4 weighted parenting dimensions.</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-tag" style="background:var(--mint-soft);">02. Scripts</div>
-        <div class="pillar-title">Zero-Blame Openers</div>
-        <div class="pillar-desc">Calm word-for-word scripts for former-routine talks &amp; bedtime clashes.</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-tag" style="background:var(--blue-soft);color:var(--blue);">03. Reset</div>
-        <div class="pillar-title">Owner vs. Backup</div>
-        <div class="pillar-desc">14-day fair-play experiment and a 15-minute weekly check-in cadence.</div>
-      </div>
-    </div>
-
-    <button id="btnStart" type="button" class="btn-primary">Start 18-Question Audit &rarr;</button>
-    <div class="meta-note">Auto-advances on click · Save Partner A &amp; Partner B separately on this device</div>
-    <div class="credibility-note">Grounded in cognitive household-labor and structured couple-communication principles.</div>
-  </section>
-
-  <!-- SCREEN 2: QUIZ -->
-  <section id="screen-quiz" class="card hidden">
-    <div class="progress-top">
-      <span id="qRoleLabel">Partner A</span>
-      <span id="qCounter">Question 1 of 18</span>
-      <span id="qPercent">0%</span>
-    </div>
-    <div class="progress-track">
-      <div id="progressFill" class="progress-fill" style="width:0%;"></div>
-    </div>
-    <div id="qDimension" class="q-dim">Anticipation &amp; Planning</div>
-    <h2 id="qText" class="q-text"></h2>
-    <div id="optionsList" class="options-list"></div>
-    <div class="quiz-nav">
-      <button id="btnPrev" type="button" class="btn-secondary">&larr; Previous</button>
-      <span style="font-size:12px;color:var(--ink-muted);">Select an option to advance automatically</span>
-    </div>
-  </section>
-
-  <!-- SCREEN 3: RESULTS -->
-  <section id="screen-results" class="hidden">
-    <div class="card">
-      <div class="pill">Dual-Partner Audit Results</div>
-      <h2 style="font-size:26px;margin-bottom:14px;">Mental Load Snapshot</h2>
-
-      <div class="dual-summary">
-        <div class="partner-score-card">
-          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--coral);">Partner A Load</div>
-          <div class="score-num"><span id="scoreA">0</span><span style="font-size:18px;color:var(--ink-muted);">/100</span></div>
-          <div id="labelA" style="font-size:13px;color:var(--ink-muted);margin-top:4px;"></div>
-        </div>
-        <div class="partner-score-card">
-          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue);">Partner B Load</div>
-          <div class="score-num"><span id="scoreB">0</span><span style="font-size:18px;color:var(--ink-muted);">/100</span></div>
-          <div id="labelB" style="font-size:13px;color:var(--ink-muted);margin-top:4px;"></div>
-        </div>
-      </div>
-
-      <div class="gap-banner">
-        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--coral);margin-bottom:4px;">Free Gap Preview</div>
-        <div id="gapPreviewText" style="font-size:14.5px;"></div>
-      </div>
-
-      <div id="dimGrid" class="dim-grid"></div>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="btnTakeOther" type="button" class="btn-secondary">Switch to Other Partner</button>
-        <button id="btnRetake" type="button" class="btn-secondary">Reset Current Partner</button>
-      </div>
-    </div>
-
-    <!-- PAYWALL -->
-    <div id="paywallCard" class="paywall-card">
-      <h2 style="font-size:22px;margin-bottom:8px;">Unlock Your Dual-Partner Fair-Play Kit</h2>
-      <p style="font-size:14.5px;color:var(--ink-muted);margin-bottom:16px;">
-        Includes your cross-partner mental load diagnosis, 3 zero-blame openers, Owner vs. Backup parenting matrix, 3 heated argument rewrites, and a 14-day experiment plan.
+    <!-- SCREEN 1: INTRO -->
+    <div id="intro-screen" class="card">
+      <span class="badge">Family Boundary Audit</span>
+      <h1>Setting Boundaries with Emotionally Immature Parents</h1>
+      <p class="lead">
+        Stop walking on eggshells. Diagnose your exact family dynamic across 4 core dimensions and get word-for-word scripts to protect your peace—without the crushing guilt.
       </p>
-      <a href="https://payhip.com/b/AkvIX" target="_blank" rel="noopener noreferrer" class="btn-primary">
-        Unlock Full Kit on Payhip ($12.99) &rarr;
-      </a>
-      <div class="unlock-row">
-        <input id="codeInput" type="text" class="code-input" placeholder="Already purchased? Enter the access code from your Payhip receipt" autocomplete="off" />
-        <button id="btnUnlock" type="button" class="btn-secondary">Unlock</button>
+
+      <div class="meta-grid">
+        <div class="meta-item"><strong>20 Questions</strong>4 Core Dimensions</div>
+        <div class="meta-item"><strong>4–5 Mins</strong>Instant Diagnosis</div>
+        <div class="meta-item"><strong>100% Private</strong>Saved Locally</div>
       </div>
-      <div id="codeError" class="error-msg">Invalid access code. Please check your Payhip Access Guide PDF and try again.</div>
+
+      <button class="btn btn-primary" onclick="startQuiz()">Start the Audit →</button>
+
+      <div class="unlock-box" style="margin-top: 22px;">
+        <div style="font-size: 13px; color: var(--muted);">Already purchased the Script Kit?</div>
+        <div class="unlock-row">
+          <input type="text" id="intro-code" class="unlock-input" placeholder="Enter your unlock code" />
+          <button class="unlock-btn" onclick="unlockFromInput('intro-code', 'intro-err')">Unlock</button>
+        </div>
+        <div id="intro-err" class="error-msg">Invalid code. Please check your PDF receipt.</div>
+      </div>
     </div>
 
-    <!-- UNLOCKED PLAYBOOK (Empty until unlocked) -->
-    <div id="unlockedRoot"></div>
-  </section>
-
-  <p class="disclaimer">
-    Disclaimer: Educational relationship-communication tool grounded in cognitive household-labor principles. It does not constitute licensed couples therapy, mental-health treatment, or legal advice.
-  </p>
-</div>
-
-<script>
-(function() {
-  const ACCESS_CODE = "PAIR2026";
-  const STORAGE_ANS = "partner_load_answers_v1";
-  const STORAGE_UNLOCKED = "partner_load_unlocked_v1";
-
-  const QUESTIONS = [
-    // 0: Anticipation & Planning (5)
-    { dim: 0, dimName: "Anticipation & Planning", text: "Who notices first when diapers, wipes, formula, or kids’ shoes are running low?" },
-    { dim: 0, dimName: "Anticipation & Planning", text: "Who tracks pediatric checkups, vaccines, dental visits, and sick-day backups?" },
-    { dim: 0, dimName: "Anticipation & Planning", text: "Who remembers school forms, permission slips, dress-up days, and holiday closures?" },
-    { dim: 0, dimName: "Anticipation & Planning", text: "Who plans meals, snacks, allergies, and grocery lists ahead of time?" },
-    { dim: 0, dimName: "Anticipation & Planning", text: "Who mentally maps out childcare coverage when work runs late or travel comes up?" },
-
-    // 1: Execution & Daily Ops (5)
-    { dim: 1, dimName: "Execution & Daily Ops", text: "On weekday mornings, who handles the majority of wake-up, dressing, and drop-off execution?" },
-    { dim: 1, dimName: "Execution & Daily Ops", text: "Who leads the evening wind-down, bath, teeth, and bedtime routine?" },
-    { dim: 1, dimName: "Execution & Daily Ops", text: "Who handles post-meal cleanup, laundry cycles, and toy/gear resets?" },
-    { dim: 1, dimName: "Execution & Daily Ops", text: "Who coordinates babysitters, handoffs, or grandparent visits when needed?" },
-    { dim: 1, dimName: "Execution & Daily Ops", text: "Who closes out unfinished tasks when the other partner is away?" },
-
-    // 2: Emotional & Crisis Buffer (4)
-    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "When a child has a meltdown or refuses to sleep, who usually absorbs the emotional regulation?" },
-    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "When a kid gets sick overnight, who stays up or rearranges their next day first?" },
-    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "Who manages family/in-law expectations around parenting choices?" },
-    { dim: 2, dimName: "Emotional & Crisis Buffer", text: "Who notices when the other partner is quietly hitting a breaking point?" },
-
-    // 3: Recovery & Fairness Equity (4)
-    { dim: 3, dimName: "Recovery & Fairness Equity", text: "How often do you get uninterrupted personal rest without mental check-ins?" },
-    { dim: 3, dimName: "Recovery & Fairness Equity", text: "Can you step away for a workout, errand, or friend meetup without guilt?" },
-    { dim: 3, dimName: "Recovery & Fairness Equity", text: "How often do household tasks get assigned only after someone asks 'What can I do?'" },
-    { dim: 3, dimName: "Recovery & Fairness Equity", text: "Overall, how fair does your current parenting load feel this month?" }
-  ];
-
-  const SCALE = [
-    { label: "Almost always me (heavy burden)", score: 95 },
-    { label: "More me than my partner", score: 72 },
-    { label: "Roughly split / shared", score: 50 },
-    { label: "Mostly my partner / less on me", score: 25 }
-  ];
-
-  let state = loadState();
-  let activeRole = "A";
-  let currentQ = 0;
-  let isUnlocked = localStorage.getItem(STORAGE_UNLOCKED) === "true";
-
-  const screenIntro = document.getElementById("screen-intro");
-  const screenQuiz = document.getElementById("screen-quiz");
-  const screenResults = document.getElementById("screen-results");
-  const topStatusPill = document.getElementById("topStatusPill");
-
-  const btnRoleA = document.getElementById("btnRoleA");
-  const btnRoleB = document.getElementById("btnRoleB");
-  const btnStart = document.getElementById("btnStart");
-  const btnPrev = document.getElementById("btnPrev");
-  const btnTakeOther = document.getElementById("btnTakeOther");
-  const btnRetake = document.getElementById("btnRetake");
-
-  const qRoleLabel = document.getElementById("qRoleLabel");
-  const qCounter = document.getElementById("qCounter");
-  const qPercent = document.getElementById("qPercent");
-  const progressFill = document.getElementById("progressFill");
-  const qDimension = document.getElementById("qDimension");
-  const qText = document.getElementById("qText");
-  const optionsList = document.getElementById("optionsList");
-
-  const scoreAEl = document.getElementById("scoreA");
-  const scoreBEl = document.getElementById("scoreB");
-  const labelAEl = document.getElementById("labelA");
-  const labelBEl = document.getElementById("labelB");
-  const gapPreviewText = document.getElementById("gapPreviewText");
-  const dimGrid = document.getElementById("dimGrid");
-
-  const paywallCard = document.getElementById("paywallCard");
-  const unlockedRoot = document.getElementById("unlockedRoot");
-  const codeInput = document.getElementById("codeInput");
-  const btnUnlock = document.getElementById("btnUnlock");
-  const codeError = document.getElementById("codeError");
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_ANS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.A && parsed.B && parsed.A.length === QUESTIONS.length && parsed.B.length === QUESTIONS.length) {
-          return parsed;
-        }
-      }
-    } catch (e) {}
-    return {
-      A: Array(QUESTIONS.length).fill(null),
-      B: Array(QUESTIONS.length).fill(null)
-    };
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_ANS, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  function checkAutoUnlock() {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get("unlocked");
-    if (code && code.trim().toUpperCase() === ACCESS_CODE) {
-      isUnlocked = true;
-      localStorage.setItem(STORAGE_UNLOCKED, "true");
-      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-    }
-  }
-
-  function updatePill() {
-    if (isUnlocked) {
-      topStatusPill.textContent = "Dual Kit Unlocked";
-      topStatusPill.classList.add("unlocked");
-    } else {
-      topStatusPill.textContent = "Dual-Partner · 18 Qs";
-      topStatusPill.classList.remove("unlocked");
-    }
-  }
-
-  function setRole(role) {
-    activeRole = role;
-    btnRoleA.classList.toggle("active", role === "A");
-    btnRoleB.classList.toggle("active", role === "B");
-  }
-
-  function showScreen(name) {
-    screenIntro.classList.toggle("hidden", name !== "intro");
-    screenQuiz.classList.toggle("hidden", name !== "quiz");
-    screenResults.classList.toggle("hidden", name !== "results");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function renderQuestion() {
-    const q = QUESTIONS[currentQ];
-    const roleAns = state[activeRole];
-    const pct = Math.round((currentQ / QUESTIONS.length) * 100);
-
-    qRoleLabel.textContent = activeRole === "A" ? "Partner A" : "Partner B";
-    qCounter.textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
-    qPercent.textContent = `${pct}%`;
-    progressFill.style.width = `${pct}%`;
-    qDimension.textContent = q.dimName;
-    qText.textContent = q.text;
-    btnPrev.style.visibility = currentQ === 0 ? "hidden" : "visible";
-
-    optionsList.innerHTML = "";
-    const letters = ["A", "B", "C", "D"];
-    SCALE.forEach((opt, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "option-btn" + (roleAns[currentQ] === idx ? " selected" : "");
-      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.label}</span>`;
-      btn.addEventListener("click", () => {
-        roleAns[currentQ] = idx;
-        saveState();
-        Array.from(optionsList.children).forEach(el => el.classList.remove("selected"));
-        btn.classList.add("selected");
-        setTimeout(() => {
-          if (currentQ < QUESTIONS.length - 1) {
-            currentQ++;
-            renderQuestion();
-          } else {
-            renderResults();
-            showScreen("results");
-          }
-        }, 150);
-      });
-      optionsList.appendChild(btn);
-    });
-  }
-
-  function calcPartner(role) {
-    const arr = state[role];
-    const sums = [0, 0, 0, 0];
-    const counts = [0, 0, 0, 0];
-    QUESTIONS.forEach((q, i) => {
-      const idx = arr[i] !== null ? arr[i] : 2;
-      sums[q.dim] += SCALE[idx].score;
-      counts[q.dim] += 1;
-    });
-    const dims = sums.map((s, i) => Math.round(s / counts[i]));
-    const total = Math.round(dims[0] * 0.30 + dims[1] * 0.25 + dims[2] * 0.25 + dims[3] * 0.20);
-    return { total, dims };
-  }
-
-  function renderResults() {
-    const a = calcPartner("A");
-    const b = calcPartner("B");
-    const gap = Math.abs(a.total - b.total);
-    const heavier = a.total >= b.total ? "Partner A" : "Partner B";
-
-    scoreAEl.textContent = a.total;
-    scoreBEl.textContent = b.total;
-    labelAEl.textContent = a.total >= 70 ? "Heavy Cognitive Load" : (a.total >= 45 ? "Moderate Load" : "Lighter Load");
-    labelBEl.textContent = b.total >= 70 ? "Heavy Cognitive Load" : (b.total >= 45 ? "Moderate Load" : "Lighter Load");
-
-    gapPreviewText.textContent = gap >= 15
-      ? `${heavier} currently reports a ${gap}-point heavier load. Notice whether the gap comes from invisible planning or late-night execution.`
-      : `Your perceived load gap is ${gap} points—relatively close, though specific task slots can still feel uneven.`;
-
-    const dimNames = ["Anticipation & Planning", "Execution & Daily Ops", "Emotional & Crisis Buffer", "Recovery & Fairness Equity"];
-    dimGrid.innerHTML = "";
-    dimNames.forEach((name, i) => {
-      const card = document.createElement("div");
-      card.className = "dim-card";
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
-          <span>${name}</span>
-          <span>A ${a.dims[i]}% · B ${b.dims[i]}%</span>
+    <!-- SCREEN 2: QUIZ -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">Question 1 of 20</span>
+          <span id="q-percent">5%</span>
         </div>
-        <div class="dim-bar">
-          <div class="dim-bar-fill" style="width:${Math.min(100, Math.round((a.dims[i] + b.dims[i]) / 2))}%;"></div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
         </div>
-      `;
-      dimGrid.appendChild(card);
-    });
+      </div>
 
-    updatePill();
-    if (isUnlocked) {
-      paywallCard.classList.add("hidden");
-      renderUnlocked(a, b, gap, heavier);
-    } else {
-      paywallCard.classList.remove("hidden");
-      unlockedRoot.innerHTML = "";
-    }
-  }
+      <div id="dim-tag" class="dim-tag"></div>
+      <h2 id="question-text" class="question-text"></h2>
 
-  function renderUnlocked(a, b, gap, heavier) {
-    const scripts = [
+      <div id="options-container" class="options"></div>
+
+      <div class="quiz-nav">
+        <button id="back-btn" class="link-btn" onclick="prevQuestion()">← Previous</button>
+        <span style="font-size: 12.5px; color: var(--muted);">Select the option that feels most true</span>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS -->
+    <div id="result-screen" class="hidden">
+      <div class="card">
+        <span id="risk-pill" class="risk-pill"></span>
+        <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;">Your Primary Boundary Archetype</div>
+        <h1 id="arch-title" style="margin-bottom: 6px;"></h1>
+        <p id="arch-headline" style="font-family: 'Lora', serif; font-size: 17px; color: var(--accent); margin-top: 0; font-weight: 600;"></p>
+
+        <div class="score-box">
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.05em;">Your 4-Dimension Breakdown</div>
+          <div id="bars-container"></div>
+        </div>
+
+        <h3>What’s Happening Under the Surface</h3>
+        <p id="arch-diagnosis" style="margin-top: 4px;"></p>
+
+        <div class="callout">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Your Biggest Blind Spot</div>
+          <p id="arch-blindspot" style="margin: 6px 0 0;"></p>
+        </div>
+
+        <div class="callout" style="border-left-color: var(--sage); background: #F5F9F5;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sage);">Free Sample Script for Your Archetype</div>
+          <p id="arch-sample" class="script-quote"></p>
+        </div>
+
+        <div style="margin-top: 18px; text-align: right;">
+          <button class="link-btn" onclick="retakeQuiz()">Retake Audit</button>
+        </div>
+      </div>
+
+      <!-- PAYWALL (Hidden once unlocked) -->
+      <div id="paywall-section" class="paywall-card">
+        <span class="badge">Full Action Toolkit</span>
+        <h2>Unlock Your Complete Boundary &amp; Script Kit</h2>
+        <p style="margin-top: 0; color: var(--muted); font-size: 15px;">
+          Knowing your pattern is step one. Holding the line when your parent pushes back requires exact words you don’t have to invent under stress.
+        </p>
+
+        <ul class="checklist-preview">
+          <li><strong>15+ Word-for-Word Scripts (Soft / Firm / Grey Rock)</strong> for unsolicited advice, holiday guilt, instant-access demands, financial leverage &amp; victimhood.</li>
+          <li><strong>The Pushback Survival Guide (B-R-E Formula)</strong> to escape exhausting JADE arguments.</li>
+          <li><strong>Holiday &amp; Phone Call Exit Playbook</strong> with pre-framed time boxes and 3 graceful exit lines.</li>
+          <li><strong>Interactive 5-Minute Guilt-Detox Checklist</strong> to stop "rescue texting" after setting a limit.</li>
+        </ul>
+
+        <a href="https://payhip.com/b/PmY4K" target="_blank" rel="noopener" class="btn btn-primary">
+          Unlock Full Boundary &amp; Script Kit — $12.99
+        </a>
+
+        <div class="unlock-box">
+          <div style="font-size: 13px; color: var(--muted);">Already purchased? Enter the unlock code from your PDF:</div>
+          <div class="unlock-row">
+            <input type="text" id="result-code" class="unlock-input" placeholder="Enter your unlock code" />
+            <button class="unlock-btn" onclick="unlockFromInput('result-code', 'result-err')">Unlock</button>
+          </div>
+          <div id="result-err" class="error-msg">Invalid code. Please check your PDF receipt.</div>
+        </div>
+      </div>
+
+      <!-- UNLOCKED FULL KIT -->
+      <div id="unlocked-section" class="unlocked-section hidden">
+        <div class="module-card">
+          <span class="badge" style="background: #E9F2EA; color: #355E3B;">Unlocked ✓</span>
+          <h2>Module 1: Word-for-Word Boundary Script Library</h2>
+          <p style="color: var(--muted); font-size: 14.5px; margin-top: 0;">
+            Tap <strong>Soft</strong>, <strong>Firm</strong>, or <strong>Grey Rock</strong> under each scenario to pick the exact tone you need right now.
+          </p>
+          <div id="scripts-library"></div>
+        </div>
+
+        <div class="module-card">
+          <h2>Module 2: The Pushback Survival Guide (B-R-E Formula)</h2>
+          <p style="color: var(--muted); font-size: 14.5px; margin-top: 0;">
+            When an emotionally immature parent hears a boundary, expect an <em>extinction burst</em> (anger, sulking, tears, or recruiting siblings). Use B-R-E:
+          </p>
+          <div class="step-item">
+            <strong>1. B — Bypass the Bait (Don't JADE)</strong>
+            <p style="margin: 4px 0 0; font-size: 14.5px;">Never Justify, Argue, Defend, or Explain why your boundary is fair. If they call you "selfish," do not defend your character.</p>
+          </div>
+          <div class="step-item">
+            <strong>2. R — Repeat the Broken Record</strong>
+            <p style="margin: 4px 0 0; font-size: 14.5px;">Calmly repeat your exact one-sentence boundary in the same boring tone: <em>"I hear that you’re upset. I’m still not discussing my finances."</em></p>
+          </div>
+          <div class="step-item">
+            <strong>3. E — Exit Without Drama</strong>
+            <p style="margin: 4px 0 0; font-size: 14.5px;">State your consequence neutrally and follow through immediately: <em>"I can tell this is getting heated, so I’m going to hop off the phone now. Love you, talk next week."</em></p>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <h2>Module 3: Holiday &amp; Phone Call Exit Playbook</h2>
+          <div class="callout" style="margin-top: 8px;">
+            <strong>The Pre-Framed Time Box</strong>
+            <p style="margin: 4px 0 0; font-size: 14.5px;">Always announce your end time in the first 30 seconds: <em>"Hey Mom! I have about 20 minutes before I need to start dinner—how’s your week going?"</em></p>
+          </div>
+          <h3 style="margin-top: 16px;">3 Graceful Exit Lines</h3>
+          <ul style="padding-left: 20px; margin: 8px 0 0; font-size: 14.5px;">
+            <li style="margin-bottom: 8px;"><em>"I’m going to head out while we’re still having a good time—thanks for having us!"</em></li>
+            <li style="margin-bottom: 8px;"><em>"My battery / energy is running low, so I’m going to wrap up for tonight."</em></li>
+            <li><em>"I need to step out and take care of a few things before tomorrow. Let’s catch up next week."</em></li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <h2>Module 4: The 5-Minute Guilt-Detox Checklist</h2>
+          <p style="color: var(--muted); font-size: 14.5px; margin-top: 0;">
+            Check these off right after setting a boundary to calm your nervous system:
+          </p>
+          <label class="check-item"><input type="checkbox" /> <span><strong>Name the Feeling:</strong> "This is conditioned guilt, not proof that I did something wrong."</span></label>
+          <label class="check-item"><input type="checkbox" /> <span><strong>Check the Facts:</strong> Did I yell or attack them? No. I stated a calm adult limit.</span></label>
+          <label class="check-item"><input type="checkbox" /> <span><strong>Return Their Emotions:</strong> Mentally hand their disappointment back to them—they are an adult.</span></label>
+          <label class="check-item"><input type="checkbox" /> <span><strong>No "Rescue Texting":</strong> Wait at least 24 hours before sending an apology or over-explaining text.</span></label>
+          <label class="check-item"><input type="checkbox" /> <span><strong>Physical Reset:</strong> Put the phone in another room for 30 minutes, drink cold water, and move your body.</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> This audit and script kit is designed for educational, self-reflection, and communication-skill purposes only. It is not a clinical assessment, medical advice, or a substitute for licensed psychotherapy or mental health treatment.
+    </div>
+  </div>
+
+  <script>
+    const UNLOCK_CODE = "PEACE2026";
+    const STORAGE_KEY = "parent_boundary_unlocked_v1";
+
+    const QUESTIONS = [
+      // Dim 0: Guilt & Emotional Enmeshment
+      { dim: 0, text: "When your parent sighs, goes quiet, or seems disappointed, do you immediately feel responsible for fixing their mood?" },
+      { dim: 0, text: "After saying 'no' to a family request, does the guilt linger for hours—or even days—making you second-guess yourself?" },
+      { dim: 0, text: "Do you find yourself editing your real feelings, wins, or struggles just to keep your parent emotionally comfortable?" },
+      { dim: 0, text: "Do you feel like you are 'walking on eggshells' before a phone call or visit, trying to predict which version of your parent you'll get?" },
+      { dim: 0, text: "Do you feel trapped by your parent's aging, health complaints, or past sacrifices—feeling like protecting your own peace makes you selfish?" },
+
+      // Dim 1: Communication & Reactivity
+      { dim: 1, text: "When your parent criticizes your choices, do you get pulled into long, exhausting explanations trying to make them finally 'understand' your side?" },
+      { dim: 1, text: "Do simple logistical conversations (like holiday plans or weekend visits) frequently escalate into defensiveness, tension, or cold silence?" },
+      { dim: 1, text: "When your parent uses guilt-tripping phrases (e.g., 'After everything I've done for you'), do you feel forced to defend yourself or apologize?" },
+      { dim: 1, text: "After an argument or awkward interaction, do you replay the conversation in your head for days, wishing you had said something different?" },
+      { dim: 1, text: "When you bring up something hurtful your parent did, do they deny it happened, rewrite history, or turn it around until you end up comforting them?" },
+
+      // Dim 2: Boundary Erosion Zones
+      { dim: 2, text: "Does your parent offer unsolicited advice—or subtle judgment—about your partner, parenting, career, or finances, even after you've asked them not to?" },
+      { dim: 2, text: "Do you end up agreeing to visits, favors, or holiday arrangements you genuinely don't want, just to avoid drama or fallout?" },
+      { dim: 2, text: "When you set a clear limit (like ending a call or declining an invite), does your parent push back, ignore it, or recruit other relatives to change your mind?" },
+      { dim: 2, text: "Does your parent expect immediate access to your time, text replies, or personal details—and treat normal adult privacy as 'being distant'?" },
+      { dim: 2, text: "Does your parent use financial help, gifts, or past favors as invisible leverage to influence your adult decisions?" },
+
+      // Dim 3: Detachment & Execution Gap
+      { dim: 3, text: "Even when you know a boundary is completely reasonable, do you freeze up in the moment because you don't know the exact words to say?" },
+      { dim: 3, text: "Do you rely on avoiding calls, 'being too busy,' or physical distance to keep the peace—only to feel a wave of dread whenever a holiday approaches?" },
+      { dim: 3, text: "When your parent reacts with anger, sulking, or victimhood to a boundary you set, do you usually soften your stance or backtrack to calm things down?" },
+      { dim: 3, text: "Do you still hold onto a quiet hope that if you just phrase things perfectly, your parent will finally validate your feelings and change?" },
+      { dim: 3, text: "Do you avoid setting a necessary boundary because you're terrified it will trigger a major family blowup, estrangement, or being labeled the 'difficult' child?" }
+    ];
+
+    const DIMENSIONS = [
+      "Guilt & Emotional Enmeshment",
+      "Communication & JADE Reactivity",
+      "Boundary Erosion Zones",
+      "Detachment & Execution Gap"
+    ];
+
+    const OPTIONS = [
+      { label: "Rarely or never", score: 0 },
+      { label: "Sometimes", score: 1 },
+      { label: "Often", score: 2 },
+      { label: "Almost always", score: 3 }
+    ];
+
+    const ARCHETYPES = [
       {
-        id: "s1",
-        title: "01 · Stop 'How Can I Help?' Opener",
-        text: `"Instead of asking what to do next, owning pediatrician bookings and diaper stock end-to-end takes real weight off my plate. Let's pick two slots this week so neither of us has to track them."`,
-        tip: "Owning anticipation + execution beats doing one-off errands on request."
+        title: "The Emotional Sponge",
+        headline: "You’re carrying emotions that were never yours to hold.",
+        diagnosis: "You’ve been trained since childhood to act as your parent’s emotional thermostat. When they sigh, go quiet, or look disappointed, your nervous system treats it as an emergency you must fix immediately. The result? You constantly shrink your own needs just to keep the room calm.",
+        blindspot: "Treating your parent’s discomfort as proof that you did something wrong. A healthy boundary will disappoint an emotionally immature parent—that doesn’t mean the boundary is cruel.",
+        sample: "“I hear that you’re disappointed, and I care about you. I still can’t make it this weekend, and I’ll call you on Sunday.”"
       },
       {
-        id: "s2",
-        title: "02 · Post-Bedtime De-Escalation",
-        text: `"I’m tapped out too right now. Let’s take 10 minutes of quiet before talking about chores—then we’ll pick just one change to test tomorrow."`,
-        tip: "Never negotiate division of labor while both parents are at 0% battery."
+        title: "The Exhausted Explainer",
+        headline: "You’re trying to use logic to solve an emotional maturity gap.",
+        diagnosis: "Every time your parent criticizes your life or twists your words, you fall into the JADE trap (Justifying, Arguing, Defending, Explaining). You believe that if you just find the right phrasing, they will finally understand. Instead, every explanation hands them more ammunition to debate you.",
+        blindspot: "Assuming you need their agreement for your boundary to be valid. You don’t need them to agree with your decision—you only need to state it once.",
+        sample: "“I know you see it differently, and that’s okay. We’ve already made our decision, so let’s talk about something else.”"
       },
       {
-        id: "s3",
-        title: "03 · Upward / In-Law Boundary Line",
-        text: `"We’re keeping evenings and mornings simple this month so the kids stay on routine. Thanks for understanding—we’ll share weekend plans as soon as they’re set."`,
-        tip: "Present a united front; avoid triangulating through your partner."
+        title: "The Guarded Peacekeeper",
+        headline: "You know where the line is—until the pushback starts.",
+        diagnosis: "Your adult life (your time, partner, parenting, or finances) is constantly being treated as family property. You’ve tried setting limits before, but the moment your parent escalates, sulks, or recruits other relatives to pressure you, you soften your stance just to stop the chaos.",
+        blindspot: "Confusing a request with a boundary. A request asks them to change; a boundary states what you will do if the behavior continues.",
+        sample: "“I’ve already let you know that’s not up for discussion. If it comes up again, I’m going to head out / end the call for today.”"
+      },
+      {
+        title: "The Guilty Escaper",
+        headline: "Distance gives you relief—until the guilt catches up.",
+        diagnosis: "Because you don’t have reliable scripts for holding limits in real time, your default survival tool is avoidance—dodging calls, staying 'too busy,' or dreading every upcoming holiday. Distance protects your energy temporarily, but the unspoken tension keeps you living in low-grade dread.",
+        blindspot: "Believing your only two options are total compliance or a massive family blowup. Calm, boring consistency works far better than disappearing and then over-compensating.",
+        sample: "“My weekdays are packed right now, so I can’t answer calls during the week. I’d love to catch up for 20 minutes on Sunday afternoon.”"
       }
     ];
 
-    unlockedRoot.innerHTML = `
-      <div class="playbook-actions">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btnCopyAll" type="button" class="btn-mint">Copy Full Kit</button>
-          <button id="btnDownloadMd" type="button" class="btn-secondary">Download .MD</button>
-        </div>
-        <button id="btnLockKit" type="button" class="btn-secondary">Lock Kit</button>
-      </div>
+    const SCRIPTS = [
+      {
+        title: "1. Unsolicited Advice (Partner, Parenting, Finances)",
+        soft: "“Thanks for caring about us. We’ve got a plan that works for our household.”",
+        firm: "“I’m not looking for advice on this right now. I’ll let you know if I want input.”",
+        grey: "“Hmm, I hear you. Anyway, how’s the garden doing?”"
+      },
+      {
+        title: "2. Holiday & Gathering Guilt-Tripping",
+        soft: "“I know holidays are important to you. We’re spending this one at home, and we’d love to see you the following weekend.”",
+        firm: "“We’re not traveling for the holidays this year. That decision is final, so let’s not debate it.”",
+        grey: "“That doesn’t work for us this year.” (Repeat once, then change the subject.)"
+      },
+      {
+        title: "3. Instant-Access Demands & Unannounced Visits",
+        soft: "“I’m usually away from my phone during the day, so I’ll reply when I have a quiet moment.”",
+        firm: "“Please text before stopping by. We can’t host unannounced visits.”",
+        grey: "“I saw your text. I’m busy right now and will call you on Sunday.”"
+      },
+      {
+        title: "4. Financial Help & Past-Favor Leverage",
+        soft: "“I really appreciate your generosity, and I still need to make this decision on my own.”",
+        firm: "“If this gift comes with conditions on how I live my life, I’d rather decline it.”",
+        grey: "“I understand you feel that way. I’m still going with my original plan.”"
+      },
+      {
+        title: "5. Victimhood, Denial & Rewriting History (DARVO)",
+        soft: "“I’m not saying you’re a bad parent. I’m just sharing what I need so we can have a better relationship.”",
+        firm: "“I’m not going to argue about what happened. This is the boundary I need moving forward.”",
+        grey: "“I’m sorry you’re feeling upset. Let’s talk another time when things feel calmer.”"
+      }
+    ];
 
-      <div class="module-card">
-        <span class="module-badge">Module 01</span>
-        <h3>Dual-Partner Mental Load Gap Diagnosis</h3>
-        <p style="margin-top:8px;font-size:14.5px;">
-          Partner A: <strong>${a.total}/100</strong> · Partner B: <strong>${b.total}/100</strong> · Gap: <strong>${gap} pts</strong> (${heavier} higher).
-          Focus first on moving 1–2 recurring "remembering" tasks from solo tracking to shared ownership.
-        </p>
-      </div>
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
 
-      <div class="module-card">
-        <span class="module-badge">Module 02 &amp; 04</span>
-        <h3>Zero-Blame Openers &amp; Argument Rewrites</h3>
-        ${scripts.map(s => `
-          <div class="script-box">
-            <div class="script-head">
-              <span>${s.title}</span>
-              <button type="button" class="copy-mini" data-target="${s.id}">Copy</button>
-            </div>
-            <div id="${s.id}">${s.text}</div>
-            <div class="tip-box"><strong>Tip:</strong> ${s.tip}</div>
-          </div>
-        `).join("")}
-      </div>
-
-      <div class="module-card">
-        <span class="module-badge">Module 03</span>
-        <h3>Invisible Labor Ownership Matrix (Owner vs. Backup)</h3>
-        <ul class="bullet-list">
-          <li><strong>Health &amp; Appointments:</strong> 1 Owner books &amp; tracks; 1 Backup handles transport if sick.</li>
-          <li><strong>Supplies &amp; Meals:</strong> 1 Owner maintains reorder trigger; 1 Backup executes pickup.</li>
-          <li><strong>Recovery Blocks:</strong> Protected solo window for each partner every week.</li>
-        </ul>
-      </div>
-
-      <div class="module-card">
-        <span class="module-badge">Module 05</span>
-        <h3>14-Day Fair-Play Experiment &amp; Weekly 15-Min Sync</h3>
-        <ul class="bullet-list">
-          <li><strong>Days 1–7:</strong> Run 2 reassigned slots with zero score-keeping comments.</li>
-          <li><strong>Day 7 Sync (15 min):</strong> What felt lighter? What needs a tweak?</li>
-          <li><strong>Days 8–14:</strong> Lock the winning split into your monthly routine.</li>
-        </ul>
-      </div>
-    `;
-
-    const md = `# Dual-Partner Mental Load Audit — Playbook\n\n- Partner A: ${a.total}/100\n- Partner B: ${b.total}/100\n- Gap: ${gap} pts (${heavier} higher)\n\n${scripts.map(s => `## ${s.title}\n${s.text}\nTip: ${s.tip}`).join("\n\n")}\n`;
-
-    unlockedRoot.querySelectorAll(".copy-mini").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById(btn.getAttribute("data-target"));
-        if (el) copyText(el.textContent.trim(), btn);
-      });
-    });
-    document.getElementById("btnCopyAll").addEventListener("click", function() {
-      copyText(md, this, "Copied!");
-    });
-    document.getElementById("btnDownloadMd").addEventListener("click", () => {
-      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "Partner-Mental-Load-Playbook.md";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    });
-    document.getElementById("btnLockKit").addEventListener("click", () => {
-      isUnlocked = false;
-      localStorage.removeItem(STORAGE_UNLOCKED);
-      renderResults();
-    });
-  }
-
-  function copyText(text, btn, done = "Copied!") {
-    const orig = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = done;
-        setTimeout(() => (btn.textContent = orig), 1500);
-      });
+    function isUnlocked() {
+      return localStorage.getItem(STORAGE_KEY) === "true";
     }
-  }
 
-  btnRoleA.addEventListener("click", () => setRole("A"));
-  btnRoleB.addEventListener("click", () => setRole("B"));
-  btnStart.addEventListener("click", () => {
-    currentQ = 0;
-    renderQuestion();
-    showScreen("quiz");
-  });
-  btnPrev.addEventListener("click", () => {
-    if (currentQ > 0) {
-      currentQ--;
+    function setUnlocked() {
+      localStorage.setItem(STORAGE_KEY, "true");
+      applyUnlockState();
+    }
+
+    function applyUnlockState() {
+      if (isUnlocked()) {
+        document.getElementById("paywall-section").classList.add("hidden");
+        document.getElementById("unlocked-section").classList.remove("hidden");
+      }
+    }
+
+    function checkUrlUnlock() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("unlock");
+      if (code && code.trim().toUpperCase() === UNLOCK_CODE) {
+        setUnlocked();
+      }
+    }
+
+    function unlockFromInput(inputId, errId) {
+      const val = document.getElementById(inputId).value.trim().toUpperCase();
+      const err = document.getElementById(errId);
+      if (val === UNLOCK_CODE) {
+        err.style.display = "none";
+        setUnlocked();
+        if (inputId === "intro-code") {
+          startQuiz();
+        }
+      } else {
+        err.style.display = "block";
+      }
+    }
+
+    function startQuiz() {
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
       renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  });
-  btnTakeOther.addEventListener("click", () => {
-    setRole(activeRole === "A" ? "B" : "A");
-    currentQ = 0;
-    renderQuestion();
-    showScreen("quiz");
-  });
-  btnRetake.addEventListener("click", () => {
-    state[activeRole] = Array(QUESTIONS.length).fill(null);
-    saveState();
-    currentQ = 0;
-    renderQuestion();
-    showScreen("quiz");
-  });
 
-  function tryUnlock() {
-    const val = (codeInput.value || "").trim().toUpperCase();
-    if (val === ACCESS_CODE) {
-      codeError.style.display = "none";
-      isUnlocked = true;
-      localStorage.setItem(STORAGE_UNLOCKED, "true");
-      codeInput.value = "";
-      renderResults();
-    } else {
-      codeError.style.display = "block";
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const pct = Math.round(((currentIdx + 1) / QUESTIONS.length) * 100);
+      document.getElementById("q-counter").textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+      document.getElementById("q-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("dim-tag").textContent = DIMENSIONS[q.dim];
+      document.getElementById("question-text").textContent = q.text;
+      document.getElementById("back-btn").style.visibility = currentIdx === 0 ? "hidden" : "visible";
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+      OPTIONS.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn" + (answers[currentIdx] === opt.score ? " selected" : "");
+        btn.innerHTML = `<span>${opt.label}</span>`;
+        btn.onclick = () => selectOption(opt.score);
+        container.appendChild(btn);
+      });
     }
-  }
 
-  btnUnlock.addEventListener("click", tryUnlock);
-  codeInput.addEventListener("keydown", e => {
-    if (e.key === "Enter") tryUnlock();
-  });
+    function selectOption(score) {
+      answers[currentIdx] = score;
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
 
-  checkAutoUnlock();
-  updatePill();
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
 
-  if (state.A.every(v => v !== null) || state.B.every(v => v !== null)) {
-    renderResults();
-    showScreen("results");
-  } else {
-    showScreen("intro");
-  }
-})();
-</script>
+    function retakeQuiz() {
+      currentIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      startQuiz();
+    }
+
+    function showResults() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      const dimScores = [0, 0, 0, 0];
+      QUESTIONS.forEach((q, idx) => {
+        dimScores[q.dim] += answers[idx] || 0;
+      });
+      const total = dimScores.reduce((a, b) => a + b, 0);
+
+      let topDim = 0;
+      for (let i = 1; i < 4; i++) {
+        if (dimScores[i] > dimScores[topDim]) topDim = i;
+      }
+
+      const riskEl = document.getElementById("risk-pill");
+      if (total <= 19) {
+        riskEl.textContent = `Total Score: ${total}/60 · Manageable Friction`;
+        riskEl.className = "risk-pill risk-low";
+      } else if (total <= 39) {
+        riskEl.textContent = `Total Score: ${total}/60 · Active Boundary Strain`;
+        riskEl.className = "risk-pill risk-mid";
+      } else {
+        riskEl.textContent = `Total Score: ${total}/60 · High-Alert Enmeshment`;
+        riskEl.className = "risk-pill risk-high";
+      }
+
+      const arch = ARCHETYPES[topDim];
+      document.getElementById("arch-title").textContent = arch.title;
+      document.getElementById("arch-headline").textContent = arch.headline;
+      document.getElementById("arch-diagnosis").textContent = arch.diagnosis;
+      document.getElementById("arch-blindspot").textContent = arch.blindspot;
+      document.getElementById("arch-sample").textContent = arch.sample;
+
+      const barsContainer = document.getElementById("bars-container");
+      barsContainer.innerHTML = "";
+      dimScores.forEach((s, i) => {
+        const pct = Math.round((s / 15) * 100);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-label"><span>${DIMENSIONS[i]}</span><span>${s}/15 (${pct}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      renderScriptsLibrary();
+      applyUnlockState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderScriptsLibrary() {
+      const wrap = document.getElementById("scripts-library");
+      if (wrap.children.length > 0) return;
+
+      SCRIPTS.forEach((sc, idx) => {
+        const block = document.createElement("div");
+        block.className = "scenario-block";
+        block.innerHTML = `
+          <div class="scenario-title">${sc.title}</div>
+          <div class="tier-tabs">
+            <button class="tier-tab active" onclick="switchTier(${idx}, 'soft', this)">Soft</button>
+            <button class="tier-tab" onclick="switchTier(${idx}, 'firm', this)">Firm</button>
+            <button class="tier-tab" onclick="switchTier(${idx}, 'grey', this)">Grey Rock</button>
+          </div>
+          <div id="tier-text-${idx}" class="tier-content">${sc.soft}</div>
+        `;
+        wrap.appendChild(block);
+      });
+    }
+
+    function switchTier(idx, tier, btn) {
+      const tabs = btn.parentElement.querySelectorAll(".tier-tab");
+      tabs.forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tier-text-${idx}`).textContent = SCRIPTS[idx][tier];
+    }
+
+    checkUrlUnlock();
+  </script>
 </body>
 </html>
